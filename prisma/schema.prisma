@@ -1,0 +1,94 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model PatchType {
+  id                String   @id @default(cuid())
+  slug              String   @unique
+  name              String
+  description       String
+  supportsCoverage  Boolean  @default(false)
+  supportsBorder    Boolean  @default(true)
+  supportsColours   Boolean  @default(true)
+  requiresMould     Boolean  @default(false)
+  heroImage         String?
+  createdAt         DateTime @default(now())
+}
+
+model QuoteConfig {
+  id        String   @id @default(cuid())
+  version   Int      @unique
+  active    Boolean  @default(false)
+  json      Json
+  notes     String?
+  createdAt DateTime @default(now())
+}
+
+model QuoteDraft {
+  id        String   @id @default(cuid())
+  sessionId String
+  type      String
+  spec      Json
+  updatedAt DateTime @updatedAt
+}
+
+model Inquiry {
+  id           String   @id @default(cuid())
+  customerName String?
+  email        String?
+  phone        String?
+  type         String
+  spec         Json
+  fileUrls     String[] @default([])
+  pricing      Json
+  status       String   @default("new")
+  notes        String?
+  createdAt    DateTime @default(now())
+}
+
+model Cart {
+  id        String     @id @default(cuid())
+  sessionId String     @unique
+  items     CartItem[]
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model CartItem {
+  id        String   @id @default(cuid())
+  cartId    String
+  cart      Cart     @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  type      String
+  spec      Json
+  pricing   Json
+  createdAt DateTime @default(now())
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  name      String
+  rating    Int
+  text      String
+  createdAt DateTime @default(now())
+}
+
+model FAQ {
+  id       String   @id @default(cuid())
+  question String
+  answer   String
+  tags     String[] @default([])
+}
+
+model BlogPost {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  excerpt     String
+  content     String
+  publishedAt DateTime  @default(now())
+}
