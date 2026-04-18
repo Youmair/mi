@@ -1,0 +1,13 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  # Netlify's Next.js runtime needs this to generate the Prisma client at build.
+  PRISMA_GENERATE_SKIP_AUTOINSTALL = "true"
+  NODE_VERSION = "20"
+
+# Netlify auto-detects Next.js and installs @netlify/plugin-nextjs.
+# If auto-detection misses, uncomment:
+# [[plugins]]
+#   package = "@netlify/plugin-nextjs"

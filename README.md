@@ -94,6 +94,23 @@ tests/e2e/        wizard.spec.ts
 docs/             architecture.md
 ```
 
+## One-click Netlify deploy
+
+1. Push this repo to your own **public** GitHub account (Netlify can't reach
+   private sandbox remotes).
+2. Create a free Postgres at https://neon.tech — copy the connection string.
+3. Visit:
+   `https://app.netlify.com/start/deploy?repository=https://github.com/<you>/<repo>`
+4. In the Netlify UI, add environment variables:
+   - `DATABASE_URL` = your Neon connection string (append `&sslmode=require`)
+   - `ADMIN_PASSWORD` = anything
+5. Deploy. On first successful build, run the seed once locally against the
+   same `DATABASE_URL` (`npm run db:push && npm run db:seed`) — Netlify won't
+   run the seed automatically.
+
+Note: file uploads on Netlify need S3 (set `STORAGE_DRIVER=s3` + `S3_*` vars);
+the local filesystem adapter won't persist on Netlify Functions.
+
 ## Deployment notes
 
 - Production build targets Node runtime (uploads API uses `fs/promises`).
